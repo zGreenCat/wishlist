@@ -1,23 +1,24 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Inter } from 'next/font/google'
+import { Figtree, Young_Serif } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const playfair = Playfair_Display({ 
+const youngSerif = Young_Serif({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-serif",
   display: "swap",
 });
 
-const inter = Inter({ 
+const figtree = Figtree({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: 'Mi Wishlist',
-  description: 'Una lista de cosillas. Wuajaj',
+  title: 'Wishlist Navidad 2026',
+  description: 'Lo que me gustaría encontrar bajo el árbol esta Navidad.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -44,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="es" className={`${youngSerif.variable} ${figtree.variable}`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

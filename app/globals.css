@@ -4,39 +4,47 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.95 0.012 83);
-  --foreground: oklch(0.25 0.03 145);
-  --card: oklch(0.985 0.007 83);
-  --card-foreground: oklch(0.24 0.03 145);
-  --popover: oklch(0.985 0.007 83);
-  --popover-foreground: oklch(0.24 0.03 145);
-  --primary: oklch(0.5 0.1 150);
-  --primary-foreground: oklch(0.98 0.004 80);
-  --secondary: oklch(0.9 0.015 88);
-  --secondary-foreground: oklch(0.32 0.04 145);
-  --muted: oklch(0.92 0.01 84);
-  --muted-foreground: oklch(0.45 0.03 140);
-  --accent: oklch(0.88 0.03 145);
-  --accent-foreground: oklch(0.26 0.03 145);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.86 0.015 90);
-  --input: oklch(0.9 0.012 85);
-  --ring: oklch(0.5 0.1 150);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --kraft: #e6d3b3;
+  --kraft-deep: #cdb48c;
+  --tag: #fbf7ef;
+  --pine: #1e4d3a;
+  --cranberry: #a8243a;
+  --gold: #b8913a;
+  --ink: #2a241d;
+
+  --background: var(--kraft);
+  --foreground: var(--ink);
+  --card: var(--tag);
+  --card-foreground: var(--ink);
+  --popover: var(--tag);
+  --popover-foreground: var(--ink);
+  --primary: var(--pine);
+  --primary-foreground: var(--tag);
+  --secondary: #efe3cc;
+  --secondary-foreground: var(--pine);
+  --muted: #f1e8d8;
+  --muted-foreground: #6b5d4a;
+  --accent: #dfe7dc;
+  --accent-foreground: var(--pine);
+  --destructive: var(--cranberry);
+  --destructive-foreground: var(--cranberry);
+  --border: #d9c6a4;
+  --input: #d9c6a4;
+  --ring: var(--pine);
+  --chart-1: var(--pine);
+  --chart-2: var(--cranberry);
+  --chart-3: var(--gold);
+  --chart-4: #6b5d4a;
+  --chart-5: #cdb48c;
   --radius: 0.75rem;
-  --sidebar: oklch(0.96 0.01 82);
-  --sidebar-foreground: oklch(0.24 0.03 145);
-  --sidebar-primary: oklch(0.5 0.1 150);
-  --sidebar-primary-foreground: oklch(0.98 0.004 80);
-  --sidebar-accent: oklch(0.91 0.013 87);
-  --sidebar-accent-foreground: oklch(0.28 0.03 145);
-  --sidebar-border: oklch(0.86 0.015 90);
-  --sidebar-ring: oklch(0.5 0.1 150);
+  --sidebar: var(--tag);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--pine);
+  --sidebar-primary-foreground: var(--tag);
+  --sidebar-accent: #efe3cc;
+  --sidebar-accent-foreground: var(--pine);
+  --sidebar-border: #d9c6a4;
+  --sidebar-ring: var(--pine);
 }
 
 .dark {
@@ -75,8 +83,15 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-sans), 'Inter', system-ui, sans-serif;
-  --font-serif: var(--font-serif), 'Playfair Display', Georgia, serif;
+  --font-sans: var(--font-sans), 'Figtree', system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'Young Serif', Georgia, serif;
+  --color-kraft: var(--kraft);
+  --color-kraft-deep: var(--kraft-deep);
+  --color-tag: var(--tag);
+  --color-pine: var(--pine);
+  --color-cranberry: var(--cranberry);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -122,9 +137,24 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image:
-      radial-gradient(circle at 8% 10%, color-mix(in oklch, var(--accent) 45%, transparent) 0, transparent 42%),
-      radial-gradient(circle at 92% 80%, color-mix(in oklch, var(--primary) 24%, transparent) 0, transparent 38%),
-      linear-gradient(180deg, color-mix(in oklch, var(--background) 95%, white 5%) 0%, var(--background) 100%);
+    background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23b89c6e' stroke-width='1.4' stroke-linecap='round' opacity='.8'><path d='M20 14v14M13 21h14M15 16l10 10M25 16l-10 10'/><path d='M84 70v22M84 76l-6-5M84 76l6-5M84 83l-7-5M84 83l7-5M84 90l-8-5M84 90l8-5'/></g><g fill='%23b89c6e' opacity='.75'><circle cx='70' cy='22' r='1.6'/><circle cx='30' cy='86' r='1.6'/><circle cx='104' cy='44' r='1.2'/><circle cx='50' cy='56' r='1.2'/></g></svg>");
+    background-size: 120px 120px;
+  }
+}
+
+@layer components {
+  .tag-shape {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+  }
+
+  .gift-tag {
+    transform-origin: 50% -1.5rem;
+    transition: rotate 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gift-tag:hover {
+      rotate: -1.2deg;
+    }
   }
 }

@@ -105,9 +105,9 @@ export default function WishlistPage() {
   const hasActiveFilters = activeFiltersCount > 0;
 
   return (
-    <main ref={pageRef} className="min-h-screen bg-background">
+    <main ref={pageRef} className="min-h-screen">
       {/* Hero section */}
-      <Hero name={siteConfig.name} birthday={siteConfig.birthday} />
+      <Hero name={siteConfig.name} />
 
       {/* Filter bar */}
       <FilterBar
@@ -124,11 +124,11 @@ export default function WishlistPage() {
       {/* Unified products section */}
       <GiftGrid
         items={filteredItems}
-        title="Ideas de referencia"
+        title="Bajo el árbol"
         subtitle={
           hasActiveFilters
             ? `${filteredItems.length} ${filteredItems.length === 1 ? "resultado" : "resultados"}`
-            : "Todas las referencias en una sola seccion"
+            : "Ordenado por lo que más me gustaría"
         }
       />
     </main>

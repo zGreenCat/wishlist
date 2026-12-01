@@ -6,6 +6,7 @@ export interface ChristmasGift {
   description: string;
   category: Category;
   priority?: number;
+  hidden?: boolean;
   priceMin: number;
   priceMax: number;
   funding: GiftFunding;
@@ -16,6 +17,7 @@ export interface ChristmasGift {
 export const christmasGifts: ChristmasGift[] = [
   {
     id: "tarjeta-grafica",
+    hidden: true,
     name: "Tarjeta gráfica RX 9060 XT 16GB",
     description:
       "Upgrade para mi PC gamer. Cualquier modelo de RX 9060 XT con 16GB sirve (ojo: no la de 8GB).",
@@ -43,6 +45,7 @@ export const christmasGifts: ChristmasGift[] = [
   },
   {
     id: "drone",
+    hidden: true,
     name: "Drone DJI Mini 3 Fly More Combo",
     description:
       "Versión Fly More Combo con control DJI RC (el que trae pantalla) y 3 baterías.",

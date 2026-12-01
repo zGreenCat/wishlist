@@ -112,7 +112,7 @@ const productDetails: Record<
     priority: 2,
     name: "Zapatillas C1RCA 205 SE The Cult",
     description:
-      "Gamuza café con suela clara, estilo Campus como las otras fotos de referencia. En Circa están a $66.990.",
+      "Gamuza café con suela clara, estilo Campus como las otras fotos de referencia.",
     category: "ropa",
     priceRange: "alto",
     link: "https://circa.cl/shop/product/15023-205-se-the-cult-6711",
@@ -142,7 +142,9 @@ function priceRangeFor(maxPrice: number): PriceRange {
   return "premium";
 }
 
-const christmasItems: WishlistItem[] = christmasGifts.map(({ priceMin, priceMax, ...gift }) => ({
+const christmasItems: WishlistItem[] = christmasGifts
+  .filter((gift) => !gift.hidden)
+  .map(({ priceMin, priceMax, ...gift }) => ({
     ...gift,
     priceMin,
     priceMax,

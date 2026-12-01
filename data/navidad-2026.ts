@@ -249,7 +249,7 @@ export const christmasGifts: ChristmasGift[] = [
     category: "pc",
     priority: 13,
     funding: { kind: "regalo", reserved: false },
-    images: [],
+    images: ["/mini-pc.webp", "/mini-pc2.webp"],
     options: [
       {
         name: "Lenovo ThinkCentre M900 Tiny reacondicionado (i5-6500T, 16GB, 480GB SSD)",
@@ -268,7 +268,7 @@ export const christmasGifts: ChristmasGift[] = [
     category: "pc",
     priority: 14,
     funding: { kind: "regalo", reserved: false },
-    images: [],
+    images: ["/ups.webp", "/ups2.webp"],
     options: [],
   },
   {

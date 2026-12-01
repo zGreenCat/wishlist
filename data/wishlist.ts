@@ -12,7 +12,7 @@ export type Category =
 
 export interface GiftOption {
   name: string;
-  label: "principal" | "alternativa";
+  label: "principal" | "alternativa" | "opcion" | "referencia";
   referencePrice: number | null;
   store: string;
   url: string;
@@ -27,7 +27,7 @@ export interface WishlistItem {
   name: string;
   description: string;
   category: Category;
-  priceRange: PriceRange;
+  priceRange?: PriceRange;
   images: string[];
   link?: string;
   isSteam?: boolean;
@@ -148,7 +148,7 @@ const christmasItems: WishlistItem[] = christmasGifts
     ...gift,
     priceMin,
     priceMax,
-    priceRange: priceRangeFor(priceMax),
+    priceRange: priceMax !== undefined ? priceRangeFor(priceMax) : undefined,
   }));
 
 const referenceItems: WishlistItem[] = Object.entries(productDetails)

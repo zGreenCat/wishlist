@@ -7,8 +7,8 @@ export interface ChristmasGift {
   category: Category;
   priority?: number;
   hidden?: boolean;
-  priceMin: number;
-  priceMax: number;
+  priceMin?: number;
+  priceMax?: number;
   funding: GiftFunding;
   images: string[];
   options: GiftOption[];
@@ -152,5 +152,134 @@ export const christmasGifts: ChristmasGift[] = [
         url: "https://www.easy.cl/control-gamer-redragon-darkflame-g820-hall-effect-bluetooth-mkkrd2q8nm/p",
       },
     ],
+  },
+  {
+    id: "juegos-steam",
+    name: "Juegos de Steam",
+    description:
+      "Cualquiera de estos tres. Se pueden regalar directo desde Steam a mi cuenta. Suelen bajar a la mitad en las ofertas de Steam.",
+    category: "juegos",
+    priority: 10,
+    priceMin: 35000,
+    priceMax: 42000,
+    funding: { kind: "regalo", reserved: false },
+    images: ["/juegos-steam.webp", "/juegos-steam2.webp", "/juegos-steam3.webp"],
+    options: [
+      {
+        name: "Marvel's Spider-Man 2",
+        label: "opcion",
+        referencePrice: 42000,
+        store: "Steam",
+        url: "https://store.steampowered.com/app/2651280",
+      },
+      {
+        name: "Marvel's Spider-Man: Miles Morales",
+        label: "opcion",
+        referencePrice: 35000,
+        store: "Steam",
+        url: "https://store.steampowered.com/app/1817190",
+      },
+      {
+        name: "The Last of Us Part I",
+        label: "opcion",
+        referencePrice: 42000,
+        store: "Steam",
+        url: "https://store.steampowered.com/app/1888930",
+      },
+    ],
+  },
+  {
+    id: "soporte-audifonos",
+    name: "Soporte para audífonos",
+    description: "Soporte de escritorio para colgar los audífonos.",
+    category: "setup",
+    priority: 11,
+    priceMin: 13000,
+    priceMax: 32000,
+    funding: { kind: "regalo", reserved: false },
+    images: ["/soporte-audifonos.webp"],
+    options: [
+      {
+        name: "IKEA LÅNESPELARE (madera)",
+        label: "principal",
+        referencePrice: 12990,
+        store: "IKEA",
+        url: "https://www.ikea.com/cl/es/p/lanespelare-soporte-audifonos-chapa-fresno-80571524",
+      },
+      {
+        name: "Trust GXT 265 Cintar RGB + hub USB",
+        label: "alternativa",
+        referencePrice: 31491,
+        store: "Paris",
+        url: "https://www.paris.cl/soporte-stand-gamer-rgb-para-audifonos-trust-gxt-265-hub-MKG0P01JFO.html",
+      },
+    ],
+  },
+  {
+    id: "lampara-monitor",
+    name: "Lámpara de monitor (light bar)",
+    description:
+      "Barra de luz que va colgada sobre el monitor. La Xiaomi es suficiente; la BenQ es la premium.",
+    category: "setup",
+    priority: 12,
+    funding: { kind: "regalo", reserved: false },
+    images: ["/lampara-monitor.webp"],
+    options: [
+      {
+        name: "Xiaomi Mi Computer Monitor Light Bar",
+        label: "principal",
+        referencePrice: null,
+        store: "Xiaomi Chile",
+        url: "https://www.mi.com/cl/product/mi-computer-monitor-light-bar/",
+      },
+      {
+        name: "BenQ ScreenBar",
+        label: "alternativa",
+        referencePrice: 180990,
+        store: "Líder",
+        url: "https://www.lider.cl/ip/accesorios-computacion/luz-de-monitor-benq-screenbar-led-con-atenuacion-automatica-usb-500-lx/00084004603633",
+      },
+    ],
+  },
+  {
+    id: "mini-pc",
+    name: "Mini PC para servidor Linux",
+    description:
+      "Para dejar un servidor siempre prendido. Sirve un mini PC Intel N100 nuevo o un Lenovo ThinkCentre Tiny / Dell OptiPlex Micro usado, con i5 de 6ta gen o superior y ojalá 16GB de RAM.",
+    category: "pc",
+    priority: 13,
+    funding: { kind: "regalo", reserved: false },
+    images: [],
+    options: [
+      {
+        name: "Lenovo ThinkCentre M900 Tiny reacondicionado (i5-6500T, 16GB, 480GB SSD)",
+        label: "referencia",
+        referencePrice: null,
+        store: "Ripley",
+        url: "https://simple.ripley.cl/pc-lenovo-thinkcentre-m900-tiny-core-i5-6ta-gen-16gb-ram-480gb-ssd-reacondicionado-mpm10003100033",
+      },
+    ],
+  },
+  {
+    id: "ups",
+    name: "UPS para el PC",
+    description:
+      "De unos 1000VA / 600W, de 220V con enchufes chilenos (no los de 110V). Ideal si es de onda senoidal pura.",
+    category: "pc",
+    priority: 14,
+    funding: { kind: "regalo", reserved: false },
+    images: [],
+    options: [],
+  },
+  {
+    id: "pantuflas",
+    name: "Pantuflas divertidas",
+    description:
+      "De peluche y con forma de personaje, como Mimikyu, Gengar, Snorlax o Chimuelo.",
+    category: "ropa",
+    priority: 15,
+    funding: { kind: "regalo", reserved: false },
+    images: ["/pantuflas.webp", "/pantuflas2.webp", "/pantuflas3.webp", "/pantuflas4.webp"],
+    options: [],
   },
 ];

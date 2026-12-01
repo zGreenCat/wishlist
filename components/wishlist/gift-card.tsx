@@ -150,7 +150,7 @@ export function GiftCard({ item }: GiftCardProps) {
               ) : (
                 <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-secondary/45 via-muted to-accent/35 text-muted-foreground">
                   <Gift className="h-12 w-12" aria-hidden="true" />
-                  <span className="text-xs">Sin modelo específico</span>
+                  <span className="text-xs">Sin foto de referencia</span>
                 </div>
               )}
 
